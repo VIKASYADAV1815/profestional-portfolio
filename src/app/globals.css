@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-brand-bg: #10120F;
+  --color-brand-text: #C2CABB;
+  --color-brand-accent: #C2CABB;
+  
+  --font-switzer: "Switzer", "Inter", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  --tracking-tight-heading: -0.04em;
+  --tracking-wide-nav: 0.2em;
+  
+  --gutter: 5vw;
+  --section-padding: 15vh;
+}
+
+:root {
+  --background: #10120F;
+  --foreground: #C2CABB;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-switzer);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  cursor: none; /* Hide default cursor globally */
+}
+
+/* Ensure interactive elements don't show default pointer */
+a, button, [role="button"], .group {
+  cursor: none !important;
+}
+
+/* Typography Utilities */
+.heading-massive {
+  font-size: clamp(3rem, 15vw, 12rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: var(--tracking-tight-heading);
+  text-transform: uppercase;
+}
+
+.nav-link {
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking-wide-nav);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.ghost-text {
+  position: absolute;
+  font-size: clamp(5rem, 30vw, 25rem);
+  font-weight: 900;
+  color: rgba(194, 202, 187, 0.02);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: -1;
+  text-transform: uppercase;
+}
+
+/* Smooth Scroll (Lenis) */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
